@@ -143,3 +143,55 @@ footer {
 @media (max-width: 760px) {
   .contact-list a { grid-template-columns: 1fr; gap: 2px; }
 }
+
+main > section.hero,
+main > section.split {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+  align-content: center;
+}
+
+main > section.hero {
+  justify-content: center;
+}
+
+.about-text,
+.contact-text,
+.coming-soon {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 60ch;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  main > section.hero,
+  main > section.split {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .about-text,
+  .contact-text,
+  .coming-soon {
+    font-size: 1rem;
+  }
+}
+
+.skills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill-logo {
+  width: 24px;
+  height: 24px;
+}
+
+.skill-logo[src*="nextjs"] {
+  background: #fff;
+  border-radius: 50%;
+}

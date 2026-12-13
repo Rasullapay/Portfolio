@@ -1,9 +1,11 @@
-const skills = ["HTML", "CSS", "JavaScript", "React", "Next.js"];
+const icons = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
 
-const projects = [
-  { title: "Project One", description: "Describe what it does.", tags: ["Next.js", "CSS"], href: "#" },
-  { title: "Project Two", description: "Describe what it does.", tags: ["React", "JavaScript"], href: "#" },
-  { title: "Project Three", description: "Describe what it does.", tags: ["HTML", "CSS"], href: "#" },
+const skills = [
+  { name: "HTML", logo: `${icons}/html5/html5-original.svg` },
+  { name: "CSS", logo: `${icons}/css3/css3-original.svg` },
+  { name: "JavaScript", logo: `${icons}/javascript/javascript-original.svg` },
+  { name: "React", logo: `${icons}/react/react-original.svg` },
+  { name: "Next.js", logo: `${icons}/nextjs/nextjs-original.svg` },
 ];
 
 export default function Home() {
@@ -12,9 +14,6 @@ export default function Home() {
       <section id="home" className="hero">
         <h1>Rasul Lapay</h1>
         <p className="hero-role">Aspiring web developer</p>
-        <p className="hero-lead">
-          I build clean, responsive websites with React and Next.js.
-        </p>
         <div className="actions">
           <a href="#projects" className="button">View my work</a>
           <a href="#contact" className="button secondary">Contact me</a>
@@ -24,41 +23,31 @@ export default function Home() {
       <section id="about" className="split">
         <h2>About me</h2>
         <p className="about-text">
-  I'm Rasul Lapay, an aspiring web developer from Mindanao, Philippines. I build responsive websites with HTML, CSS, JavaScript, React and Next.js, and I'm always learning something new. My goal is to grow into a professional developer who builds fast, clean and useful web apps.
-</p>
+          I&apos;m Rasul Lapay, an aspiring web developer from Mindanao, Philippines. I build
+          responsive websites with HTML, CSS, JavaScript, React and Next.js, and I&apos;m
+          always learning something new. My goal is to grow into a professional developer
+          who builds fast, clean and useful web apps.
+        </p>
       </section>
 
       <section id="skills" className="split">
         <h2>Skills</h2>
         <ul className="skills">
           {skills.map((skill) => (
-            <li key={skill}>{skill}</li>
+            <li key={skill.name}>
+              <img src={skill.logo} alt="" width={24} height={24} className="skill-logo" />
+              <span>{skill.name}</span>
+            </li>
           ))}
         </ul>
       </section>
 
       <section id="projects" className="split">
         <h2>Projects</h2>
-        <ul className="projects">
-          {projects.map((project) => (
-            <li key={project.title}>
-              <a href={project.href} className="project">
-                <div>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                </div>
-                <ul className="tags">
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p className="coming-soon">Coming soon</p>
       </section>
 
-            <section id="contact" className="split">
+      <section id="contact" className="split">
         <h2>Contact</h2>
         <div>
           <p className="contact-text">Want to work together? Send me a message.</p>
